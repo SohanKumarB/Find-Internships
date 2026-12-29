@@ -1,0 +1,21 @@
+# Automatic HTTPS (Let's Encrypt) for your domain. /api goes straight to the API (one hop fewer,
+# and the small Node process only serves pages); everything else goes to the web app. Set WWW_DOMAIN=www.<your domain> in .env (with a DNS record for it)
+# to also serve www and redirect it to the plain domain.
+{$DOMAIN} {$WWW_DOMAIN} {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+	request_body {
+		max_size 12MB
+	}
+	@www host www.{$DOMAIN}
+	redir @www https://{$DOMAIN}{uri} permanent
+	handle /api/* {
+		reverse_proxy api:8000
+	}
+	handle {
+		reverse_proxy web:3000
+	}
+}

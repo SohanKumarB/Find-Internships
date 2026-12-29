@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "FindIntern Autofill",
+  "version": "0.6.0",
+  "description": "Fills your details, answers, resume and cover letter into job application forms in one click. You press Submit.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "https://jobs.lever.co/*",
+    "https://job-boards.greenhouse.io/*",
+    "https://job-boards.eu.greenhouse.io/*",
+    "https://boards.greenhouse.io/*",
+    "https://jobs.ashbyhq.com/*",
+    "https://findintern.tech/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "optional_host_permissions": ["https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://findintern.tech/*", "http://localhost/*", "http://127.0.0.1/*"],
+      "js": ["connect.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": { "default_popup": "popup.html", "default_title": "FindIntern" }
+}

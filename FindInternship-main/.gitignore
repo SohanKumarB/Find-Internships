@@ -1,0 +1,54 @@
+# Secrets & local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+id_rsa*
+id_ed25519*
+credentials*.json
+service-account*.json
+
+# Backups and dumps (scripts/backup.sh writes to backups/)
+backups/
+*.sql
+*.sql.gz
+*.dump
+*.bak
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# App data (resumes, generated PDFs, browser sessions, screenshots)
+data/
+storage/
+
+# Test and browser output
+playwright-report/
+test-results/
+*.har
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store

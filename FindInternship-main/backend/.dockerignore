@@ -1,0 +1,13 @@
+.venv
+__pycache__
+.pytest_cache
+.mypy_cache
+.ruff_cache
+data
+# Never bake secrets, backups or logs into an image
+.env
+.env.*
+*.pem
+*.key
+backups
+*.log
